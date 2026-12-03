@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}BMS Institute of Technology | Empowering Innovation{% endblock %}
+{% block content %}
+<section class="hero-home">
+  <div class="hero-shade"></div>
+  <div class="container hero-content">
+    <p class="eyebrow text-gold"><span class="eyebrow-line"></span> A campus of possibility</p>
+    <h1>Empowering Innovation.<br><em>Inspiring Excellence.</em></h1>
+    <p class="hero-lead">A place to explore ideas, build practical skills and shape what comes next. Discover our sample campus experience.</p>
+    <div class="d-flex flex-wrap gap-3"><a class="btn btn-gold btn-lg" href="{{ url_for('about') }}">Explore more <i class="fa-solid fa-arrow-right ms-2"></i></a><a class="btn btn-outline-light btn-lg" href="{{ url_for('student_login') }}">Student portal</a></div>
+    <div class="hero-note"><i class="fa-solid fa-circle-info me-2"></i>Sample website content · not an official institutional publication</div>
+  </div>
+  <a class="scroll-cue" href="#welcome"><span>Discover</span><i class="fa-solid fa-arrow-down"></i></a>
+</section>
+<section class="welcome-section section-space" id="welcome"><div class="container"><div class="row align-items-center g-5">
+  <div class="col-lg-6"><p class="eyebrow">Welcome to BMS Institute of Technology</p><h2 class="display-heading">Curiosity today.<br><span>Possibility tomorrow.</span></h2><p class="body-lead">BMS Institute of Technology is presented here as a sample engineering campus, where learning reaches beyond the classroom into projects, collaboration and discovery.</p><a class="text-link" href="{{ url_for('about') }}">Get to know us <i class="fa-solid fa-arrow-right"></i></a></div>
+  <div class="col-lg-6"><div class="welcome-image" role="img" aria-label="Modern university building surrounded by greenery"></div><div class="image-caption"><i class="fa-solid fa-location-dot text-gold me-2"></i>Campus image for illustrative purposes</div></div>
+</div></div></section>
+<section class="program-section section-space"><div class="container"><div class="section-top"><div><p class="eyebrow">Learning pathways</p><h2 class="section-heading">Explore areas of study</h2></div><a class="text-link" href="{{ url_for('academics') }}">All sample departments <i class="fa-solid fa-arrow-right"></i></a></div>
+  <div class="row g-3">
+    {% for item in [('fa-code','Computer Science & Engineering'),('fa-microchip','Artificial Intelligence & Machine Learning'),('fa-tower-broadcast','Electronics & Communication Engineering'),('fa-gears','Mechanical Engineering')] %}
+    <div class="col-md-6 col-xl-3"><a class="program-card" href="{{ url_for('academics') }}"><span class="program-icon"><i class="fa-solid {{ item[0] }}"></i></span><h3>{{ item[1] }}</h3><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span><small>Demonstration category</small></a></div>
+    {% endfor %}
+  </div><p class="small text-muted mt-3">The categories shown are examples only and are not confirmed current institutional offerings.</p>
+</div></section>
+<section class="feature-band"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-5"><p class="eyebrow text-gold">Beyond the classroom</p><h2 class="display-heading text-white">A campus to<br><span class="text-gold">make your own.</span></h2><p class="text-white-50">Find room to learn, create and connect through the spaces and activities that bring a campus community to life.</p><a class="btn btn-outline-light mt-3" href="{{ url_for('campus_life') }}">Discover campus life <i class="fa-solid fa-arrow-right ms-2"></i></a></div><div class="col-lg-7"><div class="facility-collage"><div class="facility-image facility-one"></div><div class="facility-image facility-two"></div><div class="facility-image facility-three"></div><div class="facility-label"><i class="fa-solid fa-book-open me-2"></i>Ideas take shape here</div></div></div></div></div></section>
+<section class="news-section section-space"><div class="container"><div class="section-top"><div><p class="eyebrow">From around campus</p><h2 class="section-heading">Latest announcements</h2></div><span class="sample-pill">Sample updates</span></div><div class="row g-4">
+{% for item in announcements %}<div class="col-md-4"><article class="news-card"><div class="news-date"><i class="fa-regular fa-calendar me-2"></i>{{ item.published_at }}</div><h3>{{ item.title }}</h3><p>{{ item.body }}</p><a class="text-link" href="{{ url_for('campus_life') }}">Explore campus <i class="fa-solid fa-arrow-right"></i></a></article></div>{% endfor %}
+</div></div></section>
+<section class="section-space"><div class="container"><div class="section-top"><div><p class="eyebrow">Why choose us</p><h2 class="section-heading">A foundation for what comes next.</h2></div><span class="sample-pill">Sample learning values</span></div><div class="row g-3">
+{% for icon, title, copy in [('fa-compass','Explore with purpose','Build strong foundations and stay curious about the questions worth asking.'),('fa-people-group','Learn together','Share perspectives, collaborate and grow through community.'),('fa-lightbulb','Create responsibly','Bring ideas to life with care, creativity and thoughtful innovation.')] %}
+<div class="col-md-4"><article class="info-panel h-100"><span class="department-icon"><i class="fa-solid {{ icon }}"></i></span><h3>{{ title }}</h3><p>{{ copy }}</p></article></div>
+{% endfor %}</div></div></section>
+<section class="cta-band"><div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4"><div><p class="eyebrow text-gold">Your next step</p><h2>Curious about joining us?</h2><p class="mb-0 text-white-50">Review placeholder guidance and send a local enquiry.</p></div><a class="btn btn-gold" href="{{ url_for('admissions') }}">Explore admissions <i class="fa-solid fa-arrow-right ms-2"></i></a></div></section>
+<section class="section-space"><div class="container"><div class="row align-items-center g-4"><div class="col-lg-7"><p class="eyebrow">Contact information</p><h2 class="section-heading">Let's start a conversation.</h2><p class="text-muted">Official address, telephone and email are intentionally left as placeholders until verified institutional information is provided.</p></div><div class="col-lg-5"><div class="notice-box"><i class="fa-regular fa-envelope me-2"></i><strong>Email:</strong> to be verified<br><i class="fa-solid fa-location-dot me-2 mt-2"></i><strong>Address:</strong> institutional details placeholder<br><a class="text-link" href="{{ url_for('contact') }}">Open contact form <i class="fa-solid fa-arrow-right"></i></a></div></div></div></div></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Library | Student Portal{% endblock %}
+{% block content %}
+<section class="portal-shell"><div class="container py-5"><p class="eyebrow">Student portal · sample records</p><h1 class="portal-title mb-2">Library activity</h1><p class="text-muted mb-4">Fictional loan and return history.</p><div class="content-card"><div class="table-responsive"><table class="table align-middle portal-table"><thead><tr><th>Book</th><th>Author</th><th>Issue date</th><th>Due date</th><th>Returned</th><th>Status</th></tr></thead><tbody>{% for row in rows %}<tr><td class="fw-semibold">{{ row.title }}</td><td>{{ row.author }}</td><td>{{ row.issue_date }}</td><td>{{ row.due_date or '—' }}</td><td>{{ row.returned_date or '—' }}</td><td><span class="badge {{ 'text-bg-primary' if row.status == 'Issued' else 'text-bg-success' }}">{{ row.status }}</span></td></tr>{% else %}<tr><td colspan="6">No library activity found.</td></tr>{% endfor %}</tbody></table></div></div></div></section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}My Student Profile | BMS Institute of Technology{% endblock %}
+{% block content %}
+<section class="portal-shell"><div class="container py-5">
+  <div class="mb-4"><p class="eyebrow">Student portal · personal details</p><h1 class="portal-title mb-2">My profile</h1><p class="text-muted mb-0">Keep your contact details and profile photograph current.</p></div>
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-4">
+      <section class="profile-card text-center" aria-labelledby="profile-card-heading">
+        <h2 class="visually-hidden" id="profile-card-heading">Profile photograph and account</h2>
+        <div class="profile-photo-frame">
+          {% if preview_url %}
+          <img id="profile-photo-preview" class="profile-photo-preview" src="{{ preview_url }}" alt="Current student profile photograph">
+          {% else %}
+          <img id="profile-photo-preview" class="profile-photo-preview" alt="Profile photo preview" hidden>
+          <div class="profile-photo-placeholder" id="profile-photo-placeholder" aria-hidden="true"><i class="fa-regular fa-user"></i></div>
+          {% endif %}
+        </div>
+        <h2 class="profile-card-name" id="profile-name-preview">{{ student.name }}</h2>
+        <p class="profile-card-id">{{ student.student_id }}</p>
+        <div class="profile-detection-status {{ 'is-valid' if preview_url else 'is-pending' }}" id="profile-detection-status" role="status" aria-live="polite">
+          <i class="fa-solid {{ 'fa-circle-check' if preview_url else 'fa-circle-info' }}"></i>
+          <span>{{ 'One face validated' if preview_url else 'Photo validation required' }}</span>
+        </div>
+        <div class="profile-summary">
+          <div><span>Department</span><strong id="profile-department-preview">{{ student.department }}</strong></div>
+          <div><span>Year · semester</span><strong>{{ student.year_of_study }} · {{ student.semester }}</strong></div>
+          <div><span>Email</span><strong>{{ student.email }}</strong></div>
+        </div>
+      </section>
+      <div class="privacy-note mt-3"><i class="fa-solid fa-shield-halved me-2"></i>Accepted photos are stored locally until replaced. Face detection checks photo presence only; no facial template, recognition, or identity matching is performed.</div>
+    </div>
+    <div class="col-lg-8">
+      <section class="content-card profile-editor" aria-labelledby="profile-details-heading">
+        <div class="card-heading"><div><p class="eyebrow">Account details</p><h2 id="profile-details-heading">Student information</h2></div><span class="sample-pill">Fictional demo account</span></div>
+        <form id="profile-form" method="post" action="{{ url_for('student_profile') }}" data-photo-valid="{{ 'true' if preview_url else 'false' }}" data-has-photo="{{ 'true' if student.profile_photo else 'false' }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="profile_photo_token" id="profile-photo-token" value="{{ pending_photo }}">
+          <input type="hidden" name="remove_existing_photo" id="remove-existing-photo" value="0">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="profile-name">Full name <span class="required-mark">*</span></label><input class="form-control" id="profile-name" name="name" value="{{ student.name }}" minlength="2" maxlength="100" autocomplete="name" required></div>
+            <div class="col-md-6"><label class="form-label" for="student-id">Student ID</label><input class="form-control input-readonly" id="student-id" name="student_id" value="{{ student.student_id }}" readonly required><div class="form-text">Your account ID cannot be changed here.</div></div>
+            <div class="col-12"><label class="form-label" for="department">Department <span class="required-mark">*</span></label><input class="form-control" id="department" name="department" value="{{ student.department }}" maxlength="120" required></div>
+            <div class="col-md-6"><label class="form-label" for="year-of-study">Year of study <span class="required-mark">*</span></label><select class="form-select" id="year-of-study" name="year_of_study" required>{% for year in range(1, 5) %}<option value="{{ year }}" {{ 'selected' if student.year_of_study == year }}>Year {{ year }}</option>{% endfor %}</select></div>
+            <div class="col-md-6"><label class="form-label" for="semester">Semester <span class="required-mark">*</span></label><select class="form-select" id="semester" name="semester" required>{% for semester in range(1, 9) %}<option value="{{ semester }}" {{ 'selected' if student.semester == semester }}>Semester {{ semester }}</option>{% endfor %}</select></div>
+            <div class="col-md-6"><label class="form-label" for="email">Email address <span class="required-mark">*</span></label><input class="form-control" id="email" name="email" type="email" value="{{ student.email }}" maxlength="254" autocomplete="email" required></div>
+            <div class="col-md-6"><label class="form-label" for="phone">Phone number <span class="required-mark">*</span></label><input class="form-control" id="phone" name="phone" type="tel" value="{{ student.phone }}" minlength="7" maxlength="25" autocomplete="tel" placeholder="+1 555 010 1234" required><div class="form-text">Enter 7–15 digits; spaces and common phone punctuation are accepted.</div></div>
+          </div>
+        </form>
+        <hr class="my-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><div><p class="eyebrow mb-1">Profile photograph</p><p class="small text-muted mb-0">JPG or PNG · up to 5 MB · exactly one clear face</p></div><button class="btn btn-sm btn-outline-secondary" id="remove-photo" type="button" {{ 'hidden' if not preview_url }}>Remove photo</button></div>
+        <form id="photo-upload-form" method="post" action="{{ url_for('upload_profile_photo') }}" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input class="visually-hidden" id="profile-photo-file" name="photo" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-label="Choose a JPG or PNG profile photo">
+        </form>
+        <div class="photo-dropzone mt-3" id="photo-dropzone" tabindex="0" role="region" aria-controls="profile-photo-file" aria-label="Profile photo drop area. Drag a photo here or choose Browse files.">
+          <span class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+          <strong>Drag and drop your photo here</strong>
+          <span class="small text-muted">or</span>
+          <button class="btn btn-sm btn-outline-primary" type="button" id="browse-photo">Browse files</button>
+          <span class="small text-muted">JPG, JPEG, PNG · maximum 5 MB</span>
+        </div>
+        <div class="photo-progress-wrap mt-3" id="photo-progress-wrap" hidden>
+          <div class="d-flex justify-content-between small mb-1"><span>Uploading and checking your photo</span><span id="photo-progress-value">0%</span></div>
+          <div class="progress" role="progressbar" aria-label="Photo upload progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="photo-progress-bar" style="width:0%"></div></div>
+        </div>
+        <div class="photo-upload-status mt-3" id="photo-upload-status" role="status" aria-live="polite"></div>
+        <div class="d-flex flex-wrap justify-content-end align-items-center gap-3 mt-4">
+          <span class="small text-muted"><span class="required-mark">*</span> Required fields</span>
+          <button class="btn btn-navy" id="save-profile" type="submit" form="profile-form" disabled><i class="fa-solid fa-floppy-disk me-2"></i>Save profile</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div></section>
+{% endblock %}

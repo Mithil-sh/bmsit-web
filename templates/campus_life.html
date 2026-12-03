@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Campus Life | BMS Institute of Technology{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow text-gold">Campus life</p><h1>Find your place.<br><em>Make it matter.</em></h1><p>A look at the spaces and activities in our sample campus story.</p></div></section>
+<section class="section-space"><div class="container"><div class="row g-4">
+{% for icon, title, copy in [('fa-book-open','Library','A welcoming place to study, read and discover new perspectives.'),('fa-flask','Laboratories','Practical learning spaces for safe, guided experimentation.'),('fa-person-running','Sports facilities','Opportunities to move, collaborate and enjoy friendly competition.'),('fa-people-group','Clubs and activities','Find peers who share your interests or introduce a new one.'),('fa-calendar-days','Campus events','Sample lectures, showcases and community gatherings.'),('fa-lightbulb','Student activities','Project teams and creative pursuits that bring ideas to life.')] %}
+<div class="col-md-6 col-xl-4"><article class="life-card"><span class="department-icon"><i class="fa-solid {{ icon }}"></i></span><h2>{{ title }}</h2><p>{{ copy }}</p><span class="text-muted small">Illustrative campus feature</span></article></div>
+{% endfor %}</div><div class="notice-box mt-5"><i class="fa-solid fa-circle-info me-2"></i>Facilities and activities listed here are general examples and are not a verified inventory of campus amenities.</div></div></section>
+{% endblock %}

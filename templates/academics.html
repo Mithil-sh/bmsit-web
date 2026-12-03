@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Academics | BMS Institute of Technology{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow text-gold">Academic exploration</p><h1>Ideas meet<br><em>engineering.</em></h1><p>Explore example study areas and learning experiences.</p></div></section>
+<section class="section-space"><div class="container"><div class="section-top"><div><p class="eyebrow">Sample categories</p><h2 class="section-heading">Academic departments</h2></div><span class="sample-pill">Demonstration only</span></div><p class="body-lead mb-5">The following department names are demonstration categories. They are not represented as verified current institutional offerings.</p><div class="row g-4">
+{% for icon, name, summary in [('fa-code','Computer Science and Engineering','Explore algorithms, software design and computational thinking.'),('fa-network-wired','Information Science and Engineering','Consider information systems, data and connected services.'),('fa-brain','Artificial Intelligence and Machine Learning','Discover intelligent systems and responsible data-driven methods.'),('fa-tower-broadcast','Electronics and Communication Engineering','Learn about electronic systems, signals and communication.'),('fa-gears','Mechanical Engineering','Investigate design, materials, manufacturing and motion.'),('fa-city','Civil Engineering','Explore the built environment, infrastructure and sustainability.')] %}
+<div class="col-md-6 col-xl-4"><article class="department-card"><div class="department-icon"><i class="fa-solid {{ icon }}"></i></div><h3>{{ name }}</h3><p>{{ summary }}</p><span class="badge rounded-pill text-bg-light">Sample department</span></article></div>
+{% endfor %}
+</div></div></section>
+{% endblock %}
